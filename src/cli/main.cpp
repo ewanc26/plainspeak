@@ -7,6 +7,9 @@
 #include <sstream>
 #include <unordered_map>
 #include <utility>
+#include <ctime>
+#include <unistd.h>
+#include "support_notice.hpp"
 
 #include "../ast/ast.h"
 #include "../ast/ast_printer.h"
@@ -71,6 +74,7 @@ int main(int argc, char **argv) {
         }
     }
 
+    plainspeak::support::maybeShowSupportHint(std::cerr, isatty(STDOUT_FILENO) && isatty(STDERR_FILENO), plainspeak::support::defaultStatePath(), static_cast<long long>(std::time(nullptr)));
     std::ifstream in(srcPath);
     if (!in) {
         std::cerr << "error: cannot open \"" << srcPath << "\"\n";
