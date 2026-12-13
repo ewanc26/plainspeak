@@ -23,6 +23,7 @@ FetchContent_MakeAvailable(catch2)
 enable_testing()
 
 add_executable(plainspeak
+    src/support_notice.cpp
     src/lexer/tokenizer.cpp
     src/lexer/alias_table.cpp
     src/parser/parser.cpp
@@ -40,6 +41,8 @@ target_compile_definitions(plainspeak PRIVATE
 )
 
 add_executable(unit_tests
+    tests/unit/test_support_notice.cpp
+    src/support_notice.cpp
     tests/unit/test_lexer.cpp
     tests/unit/test_parser.cpp
     tests/unit/test_sema.cpp
