@@ -59,7 +59,6 @@ static int total_triangles = 0;
 static float zbuffer[WIDTH * HEIGHT];
 static Uint32 framebuffer[WIDTH * HEIGHT];
 
-/* ------------------------------------------------------------------ */
 /* Canonical per-frame logging — byte-identical format shared by       */
 /* doughnut_logged.c and every donut_host. JSON Lines, one object per  */
 /* presented frame:                                                    */
@@ -76,7 +75,6 @@ static Uint32 framebuffer[WIDTH * HEIGHT];
 /* framebuffer bytes in memory; floats use round-trip-shortest %.9g;  */
 /* wall_ms is %.3f and covers the render only (clear..raster, no      */
 /* present).                                                          */
-/* ------------------------------------------------------------------ */
 static FILE *log_file = NULL;
 static unsigned long long log_z_writes = 0;
 static unsigned long long log_wireframe_pixels = 0;

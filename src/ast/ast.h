@@ -9,7 +9,7 @@
 
 // AST nodes are plain structs held in std::variant sum types. Nodes are
 // owned by an Arena (below) and referenced by raw pointer — one
-// compilation unit = one arena = freed in one shot. See AGENTS.md §6.
+// compilation unit = one arena = freed in one shot.
 
 struct Expr;
 struct Stmt;

@@ -38,7 +38,7 @@ std::vector<Token> Tokenizer::tokenize() {
 
         if (c == '(' && atStatementBoundary()) {
             int line = line_;
-            advanceChar(); // opening parenthesis
+            advanceChar();
             std::string value;
             int depth = 1;
             while (!atEnd() && depth > 0) {
@@ -115,7 +115,7 @@ std::vector<Token> Tokenizer::tokenize() {
 
         if (c == '"') {
             int line = line_;
-            advanceChar(); // opening quote
+            advanceChar();
             std::string value;
             while (!atEnd() && peekChar() != '"') {
                 char ch = advanceChar();
@@ -130,7 +130,7 @@ std::vector<Token> Tokenizer::tokenize() {
                 throw std::runtime_error("unterminated string literal starting on line " +
                                           std::to_string(line));
             }
-            advanceChar(); // closing quote
+            advanceChar();
             Token t;
             t.kind = TokKind::String;
             t.text = value;
@@ -165,7 +165,7 @@ std::vector<Token> Tokenizer::tokenize() {
             bool isFloat = false;
             if (peekChar() == '.' && std::isdigit(static_cast<unsigned char>(peekAt(1)))) {
                 isFloat = true;
-                digits += advanceChar(); // consume '.'
+                digits += advanceChar();
                 while (!atEnd() && std::isdigit(static_cast<unsigned char>(peekChar())))
                     digits += advanceChar();
             }
